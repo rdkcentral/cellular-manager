@@ -52,6 +52,7 @@ RdkCellularManager_gtest_bin_CPPFLAGS = -I$(PKG_CONFIG_SYSROOT_DIR)$(includedir)
 RdkCellularManager_gtest_bin_SOURCES =  ../CellularManager/cellularmgr_sm.c \
                                         ../CellularManager/cellularmgr_bus_utils.c \
                                         ../CellularManager/cellularmgr_cellular_apis.c \
+                                        ../CellularManager/cellularmgr_lte_score.c \
                                         ../TR-181/middle_layer_src/cellularmgr_rbus_events.c \
                                         ../TR-181/middle_layer_src/cellularmgr_cellular_dml.c \
                                         ../TR-181/middle_layer_src/cellularmgr_cellular_webconfig_api.c \

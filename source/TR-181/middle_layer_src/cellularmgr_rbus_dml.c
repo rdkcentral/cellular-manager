@@ -1124,6 +1124,10 @@ rbusError_t Cellular_Interface_GetParamIntValue_rbus(rbusHandle_t handle, rbusPr
     {
         rbusProperty_SetInt32(property, pstServingInfo->Trx);
     }
+    else if(strcmp(context.name, "X_RDK_SignalScore") == 0)
+    {
+        rbusProperty_SetInt32(property, pstServingInfo->LteSignalScore);
+    }
     else
     {
         return RBUS_ERROR_INVALID_INPUT;
@@ -3752,6 +3756,7 @@ rbusError_t registerGeneratedDataElements(rbusHandle_t handle)
         {"Device.Cellular.Interface.{i}.X_RDK_ServingCellId", RBUS_ELEMENT_TYPE_PROPERTY, {Cellular_Interface_GetParamUlongValue_rbus, NULL, NULL, NULL, CellularMgrDmlSubscribeEventHandler, NULL}},
         {"Device.Cellular.Interface.{i}.X_RDK_BandInfo", RBUS_ELEMENT_TYPE_PROPERTY, {Cellular_Interface_GetParamUlongValue_rbus, NULL, NULL, NULL, CellularMgrDmlSubscribeEventHandler, NULL}},
         {"Device.Cellular.Interface.{i}.X_RDK_TRX", RBUS_ELEMENT_TYPE_PROPERTY, {Cellular_Interface_GetParamIntValue_rbus, NULL, NULL, NULL, CellularMgrDmlSubscribeEventHandler, NULL}},
+        {"Device.Cellular.Interface.{i}.X_RDK_SignalScore", RBUS_ELEMENT_TYPE_PROPERTY, {Cellular_Interface_GetParamIntValue_rbus, NULL, NULL, NULL, CellularMgrDmlSubscribeEventHandler, NULL}},
         {"Device.Cellular.Interface.{i}.X_RDK_RadioEnvConditions", RBUS_ELEMENT_TYPE_PROPERTY, {Cellular_Interface_GetParamStringValue_rbus, NULL, NULL, NULL, CellularMgrDmlSubscribeEventHandler, NULL}},
 
         {"Device.Cellular.Interface.{i}.X_RDK_Identification.Imei", RBUS_ELEMENT_TYPE_PROPERTY, {Identification_GetParamStringValue_rbus, NULL, NULL, NULL, NULL, NULL}},

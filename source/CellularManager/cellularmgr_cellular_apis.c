@@ -60,6 +60,7 @@
 #include "msgpack.h"
 #include "base64.h"
 #include "cellularmgr_cellular_webconfig_api.h"
+#include "cellularmgr_lte_score.h"
 #include <syscfg/syscfg.h>
 #include <cjson/cJSON.h>
 
@@ -1007,6 +1008,7 @@ int CellularMgr_GetRadioEnvConditions( CELLULAR_INTERFACE_SERVING_INFO *pstServi
 #endif
     STATIC CELLULAR_RADIO_ENV_CONDITIONS  enRadioEnvCondition = RADIO_ENV_CONDITION_UNAVAILABLE;
     STATIC CellularSignalInfoStruct stSignalInfo = { 0 };
+    STATIC INT iLteSignalScore = -1;
     
     switch( enRDKStatus )
     {
@@ -1015,6 +1017,7 @@ int CellularMgr_GetRadioEnvConditions( CELLULAR_INTERFACE_SERVING_INFO *pstServi
         case RDK_STATUS_DEREGISTERED:
         {
             pstServingInfo->RadioEnvConditions = RADIO_ENV_CONDITION_UNAVAILABLE;
+            pstServingInfo->LteSignalScore = -1;
         }
         break;
 
@@ -1035,6 +1038,7 @@ int CellularMgr_GetRadioEnvConditions( CELLULAR_INTERFACE_SERVING_INFO *pstServi
                 pstServingInfo->Rsrq   = stSignalInfo.RSRQ;
                 pstServingInfo->Trx    = stSignalInfo.TXPower;
                 pstServingInfo->RadioEnvConditions  = enRadioEnvCondition;
+                pstServingInfo->LteSignalScore = iLteSignalScore;
             }
             else
             {
@@ -1074,10 +1078,16 @@ int CellularMgr_GetRadioEnvConditions( CELLULAR_INTERFACE_SERVING_INFO *pstServi
                         }
                     }
                     pstServingInfo->RadioEnvConditions  = enRadioEnvCondition;
+                    iLteSignalScore = CellularMgr_ComputeLteSignalScore(
+                                          stSignalInfo.RSRP, stSignalInfo.RSRQ,
+                                          stSignalInfo.SNR,  stSignalInfo.RSSI );
+                    pstServingInfo->LteSignalScore = iLteSignalScore;
                 }
                 else
                 {
                     pstServingInfo->RadioEnvConditions  = RADIO_ENV_CONDITION_UNAVAILABLE;
+                    iLteSignalScore = -1;
+                    pstServingInfo->LteSignalScore = -1;
                 }
             }
         }
@@ -1086,6 +1096,7 @@ int CellularMgr_GetRadioEnvConditions( CELLULAR_INTERFACE_SERVING_INFO *pstServi
         default:
         {
             pstServingInfo->RadioEnvConditions  = RADIO_ENV_CONDITION_UNAVAILABLE;
+            pstServingInfo->LteSignalScore = -1;
         }
     }
     return RETURN_OK;

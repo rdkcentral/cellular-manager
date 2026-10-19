@@ -245,6 +245,7 @@ _CELLULAR_INTERFACE_SERVING_INFO
    INT                                    Rsrp;
    INT                                    Rsrq;
    INT                                    Trx;
+   INT                                    LteSignalScore;
    CELLULAR_RADIO_ENV_CONDITIONS          RadioEnvConditions;
 }
 CELLULAR_INTERFACE_SERVING_INFO,  *PCELLULAR_INTERFACE_SERVING_INFO;

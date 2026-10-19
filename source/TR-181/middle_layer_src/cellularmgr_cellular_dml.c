@@ -1405,6 +1405,12 @@ Cellular_Interface_GetParamIntValue
         return TRUE;
     }
 
+    if( AnscEqualString(ParamName, "X_RDK_SignalScore", TRUE))
+    {
+        *pInt = pstServingInfo->LteSignalScore;
+        return TRUE;
+    }
+
     return FALSE;
 }
 

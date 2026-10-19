@@ -42,7 +42,7 @@ cellularmanagerlite_DEPENDENCIES= \
 
 cellularmanagerlite_CFLAGS = $(SYSTEMD_CFLAGS) $(NONROOT_CFLAGS)
 
-cellularmanagerlite_SOURCES = cellularmgr_cellular_apis.c cellularmgr_cellular_internal.c cellularmgr_ssp_action.c cellularmgr_ssp_internal.h cellularmgr_main.c cellularmgr_messagebus_interface.c cellular_hal_utils.c cellular_hal.c cellularmgr_bus_utils.c dm_pack_datamodel.c
+cellularmanagerlite_SOURCES = cellularmgr_cellular_apis.c cellularmgr_cellular_internal.c cellularmgr_ssp_action.c cellularmgr_ssp_internal.h cellularmgr_main.c cellularmgr_messagebus_interface.c cellular_hal_utils.c cellular_hal.c cellularmgr_bus_utils.c dm_pack_datamodel.c cellularmgr_lte_score.c
 cellularmanagerlite_LDFLAGS = -lccsp_common -ldl $(SYSTEMD_LDFLAGS) -lrdkloggers -lsyscfg -lnanomsg -lsysevent -lwebconfig_framework -lmsgpackc -lcurl -ltrower-base64 -lsecure_wrapper
 cellularmanagerlite_LDADD =  $(cellularmanagerlite_DEPENDENCIES)
 else
@@ -60,13 +60,13 @@ cellularmanager_CFLAGS = $(SYSTEMD_CFLAGS) $(NONROOT_CFLAGS)
 cellularmanager_LDFLAGS = -lccsp_common -ldl $(SYSTEMD_LDFLAGS) -lrdkloggers -lsyscfg -lnanomsg -lsysevent -lwebconfig_framework -lmsgpackc -lcurl -ltrower-base64 -lsecure_wrapper
 
 if CELLULAR_MGR_LTE_USB
-cellularmanager_SOURCES = cellularmgr_sm.c cellularmgr_cellular_apis.c cellularmgr_cellular_internal.c cellularmgr_ssp_action.c cellularmgr_ssp_internal.h cellularmgr_main.c cellularmgr_messagebus_interface.c cellular_hal_utils.c cellularmgr_bus_utils.c dm_pack_datamodel.c
+cellularmanager_SOURCES = cellularmgr_sm.c cellularmgr_cellular_apis.c cellularmgr_cellular_internal.c cellularmgr_ssp_action.c cellularmgr_ssp_internal.h cellularmgr_main.c cellularmgr_messagebus_interface.c cellular_hal_utils.c cellularmgr_bus_utils.c dm_pack_datamodel.c cellularmgr_lte_score.c
 
 cellularmanager_DEPENDENCIES= \
     $(EXTRA_DEPENDENCIES) \
     ${top_builddir}/source/TR-181/middle_layer_src/libcellularmanager_middle_layer_src.la
 else
-cellularmanager_SOURCES = cellularmgr_sm.c cellularmgr_cellular_apis.c cellularmgr_cellular_internal.c cellularmgr_ssp_action.c cellularmgr_ssp_internal.h cellularmgr_main.c cellularmgr_messagebus_interface.c cellularmgr_bus_utils.c dm_pack_datamodel.c
+cellularmanager_SOURCES = cellularmgr_sm.c cellularmgr_cellular_apis.c cellularmgr_cellular_internal.c cellularmgr_ssp_action.c cellularmgr_ssp_internal.h cellularmgr_main.c cellularmgr_messagebus_interface.c cellularmgr_bus_utils.c dm_pack_datamodel.c cellularmgr_lte_score.c
 
 # Define the shared library
 lib_LTLIBRARIES = libcellularmanager_hal.la
