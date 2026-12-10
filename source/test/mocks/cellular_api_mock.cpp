@@ -13,6 +13,15 @@ extern "C" int cellular_hal_get_cell_location_info(CellLocationInfoStruct *loc_i
         return g_CellularAPIMock->cellular_hal_get_cell_location_info(loc_info);
 }
 
+extern "C" int cellular_hal_get_cell_info(CellularCellInfo *cell_info, unsigned int *total_cell_count)
+{
+        if(!g_CellularAPIMock)
+        {
+                return 0;
+        }
+        return g_CellularAPIMock->cellular_hal_get_cell_info(cell_info, total_cell_count);
+}
+
 extern "C" int cellular_hal_get_device_imei( char *imei )
 {
         if(!g_CellularAPIMock)
