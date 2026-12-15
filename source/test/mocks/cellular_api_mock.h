@@ -20,6 +20,7 @@ class CellularAPIInterface {
 public:
         virtual ~CellularAPIInterface() {}
         virtual int cellular_hal_get_cell_location_info( CellLocationInfoStruct *)=0;
+        virtual int cellular_hal_get_cell_info(CellularCellInfo *, unsigned int *)=0;
         virtual int cellular_hal_get_device_imei( char *)=0;
         virtual unsigned char cellular_hal_IsModemControlInterfaceOpened(void)=0;
         virtual int CellularMgr_RdkBus_GetParamValuesFromDB(char *, char *, int)=0;
@@ -67,6 +68,7 @@ class CellularAPIMock: public CellularAPIInterface {
 public:
         virtual ~CellularAPIMock() {}
         MOCK_METHOD1(cellular_hal_get_cell_location_info, int(CellLocationInfoStruct *));
+        MOCK_METHOD2(cellular_hal_get_cell_info, int(CellularCellInfo *, unsigned int *));
         MOCK_METHOD1(cellular_hal_get_device_imei, int( char *));
         MOCK_METHOD1(cellular_hal_init, int(CellularContextInitInputStruct *));
         MOCK_METHOD0(cellular_hal_IsModemControlInterfaceOpened, unsigned char(void));
