@@ -201,6 +201,7 @@ int cellular_get_serving_info(int *registration_status, int *roaming_status,  in
         *attach_status = PROFILE_STATUS_ACTIVE;
     }
     pthread_mutex_unlock(&mutex);
+    return RETURN_OK;
 }
 
 int CellularMgrDeviceRegistrationStatusCBForSM( CellularDeviceNASStatus_t device_registration_status,
