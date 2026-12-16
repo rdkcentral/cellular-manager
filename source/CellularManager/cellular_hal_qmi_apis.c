@@ -3665,6 +3665,8 @@ int cellular_hal_qmi_get_uicc_slot_info(unsigned int slot_id, CellularUICCSlotIn
             return RETURN_ERROR;
         }
 
+	CELLULAR_HAL_DBG_PRINT("%s - No UICC slots available so can't be query UICC slot info\n", __FUNCTION__);
+        return RETURN_ERROR;
     }
     else
     {
@@ -5118,13 +5120,11 @@ static void  cellular_hal_qmi_client_wds_set_lte_attach_pdn_list (QmiClientWds *
     output = qmi_client_wds_set_lte_attach_pdn_list_finish (wdsClient, result, &error);
     if (!output) {
         CELLULAR_HAL_DBG_PRINT("lte pdn attach operation failed: %s\n", error->message);
-        g_error_free (error);
         goto NEXT;
     }
 
     if (!qmi_message_wds_set_lte_attach_pdn_list_output_get_result (output, &error)) {
         CELLULAR_HAL_DBG_PRINT ("Unable to set attach PDN list: %s\n", error->message);
-        g_error_free (error);
         goto NEXT;
     }
 
@@ -5303,7 +5303,6 @@ static void cellular_hal_qmi_client_wds_set_default_profile_number (QmiClientWds
     if (!output) 
     { 
         CELLULAR_HAL_DBG_PRINT ("%s Default profile num set operation failed: %s\n", __FUNCTION__, error->message);
-        g_error_free (error);
         pProfileCrCtx->uiCurrentStep = pProfileCrCtx->uiLastStep;
         cellular_hal_qmi_profile_operation_step(task);
         return;
@@ -5314,7 +5313,6 @@ static void cellular_hal_qmi_client_wds_set_default_profile_number (QmiClientWds
         CELLULAR_HAL_DBG_PRINT ("%s Unable to set default profile number: %s\n",
                                     __FUNCTION__,
                                     error->message);
-        g_error_free (error);                                
         pProfileCrCtx->uiCurrentStep = pProfileCrCtx->uiLastStep;
         cellular_hal_qmi_profile_operation_step(task);
         return;
@@ -5513,7 +5511,6 @@ static void  cellular_hal_qmi_client_wds_default_profile_num (QmiClientWds *wdsC
     if (!output) 
     {
         CELLULAR_HAL_DBG_PRINT ("%s Get default profile number operation failed: %s\n", __FUNCTION__,error->message);
-        g_error_free (error);
         pProfileCrCtx->uiCurrentStep = pProfileCrCtx->uiLastStep;
         cellular_hal_qmi_profile_operation_step(task);
         return;
@@ -5524,7 +5521,6 @@ static void  cellular_hal_qmi_client_wds_default_profile_num (QmiClientWds *wdsC
         CELLULAR_HAL_DBG_PRINT ("%s Unable to get default profile number: %s\n",
                                     __FUNCTION__,
                                     error->message);
-        g_error_free (error);
         pProfileCrCtx->uiCurrentStep = pProfileCrCtx->uiLastStep;
         cellular_hal_qmi_profile_operation_step(task);
         return;

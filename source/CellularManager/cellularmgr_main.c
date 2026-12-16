@@ -273,7 +273,7 @@ int main(int argc, char* argv[])
         {
             if((idx + 1) < argc)
             {
-                AnscCopyString(g_Subsystem, argv[idx+1]);
+		snprintf(g_Subsystem, sizeof(g_Subsystem), "%s", argv[idx+1]);
             }
             else
             {
