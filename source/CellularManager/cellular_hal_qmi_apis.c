@@ -3665,7 +3665,7 @@ int cellular_hal_qmi_get_uicc_slot_info(unsigned int slot_id, CellularUICCSlotIn
             return RETURN_ERROR;
         }
 
-	CELLULAR_HAL_DBG_PRINT("%s - No UICC slots available so can't be query UICC slot info\n", __FUNCTION__);
+	CELLULAR_HAL_DBG_PRINT("%s - No UICC slots available, so cannot query UICC slot info\n", __FUNCTION__);
         return RETURN_ERROR;
     }
     else
