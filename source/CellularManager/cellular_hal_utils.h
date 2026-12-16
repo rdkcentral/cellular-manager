@@ -22,6 +22,9 @@
 
 #include "cellular_hal.h"
 #include <sys/time.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 #include <glib.h>
 #include <glib/gprintf.h>
@@ -42,12 +45,18 @@
 
 #define CELLULAR_HAL_DBG_PRINT(fmt ...)     {\
                                                 FILE     *fp        = NULL;\
-                                                fp = fopen ( CELLULAR_HAL_LOG_FILE, "a+");\
+                                                int       fd        = open ( CELLULAR_HAL_LOG_FILE, O_WRONLY | O_CREAT | O_APPEND, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH );\
+                                                if (fd >= 0)\
+                                                {\
+                                                    fp = fdopen ( fd, "a" );\
+                                                    if (!fp)\
+                                                        close(fd);\
+                                                }\
                                                 if (fp)\
                                                 {\
                                                     char buf[128] = {0};\
                                                     cellular_hal_util_PrintTime(buf,sizeof(buf));\
-                                                    fprintf(fp,buf);\
+                                                    fprintf(fp,"%s",buf);\
                                                     fprintf(fp,fmt);\
                                                     fclose(fp);\
                                                 }\
