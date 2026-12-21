@@ -1899,7 +1899,10 @@ AvailableNetworks_Synchronize
     PCELLULAR_INTERFACE_INFO     pstInterfaceInfo = (PCELLULAR_INTERFACE_INFO)hInsContext;
     PCELLULAR_PLMNACCESS_INFO    pstPlmnInfo      = &(pstInterfaceInfo->stPlmnAccessInfo);
 
-    CellularMgr_GetAvailableNetworksInformation( &pstPlmnInfo->pstAvailableNetworks, &pstPlmnInfo->ulAvailableNetworkNoOfEntries );
+    if( RETURN_OK != CellularMgr_GetAvailableNetworksInformation( &pstPlmnInfo->pstAvailableNetworks, &pstPlmnInfo->ulAvailableNetworkNoOfEntries ) )
+    {
+        return ANSC_STATUS_FAILURE;
+    }
 
     return ANSC_STATUS_SUCCESS;
 }

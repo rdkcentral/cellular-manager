@@ -303,7 +303,7 @@ typedef  struct
     CellularUICCApplication_t   Application;
     CellularUICCStatus_t        Status;
     char                        MnoName[32];
-    char                        iccid[20];
+    char                        iccid[21];
     char                        msisdn[20];
 
 } CellularUICCSlotInfoStruct;
