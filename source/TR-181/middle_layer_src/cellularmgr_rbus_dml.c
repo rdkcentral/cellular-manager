@@ -1353,7 +1353,10 @@ rbusError_t AvailableNetworks_Synchronize_rbus(void* ctx)
 
     ULONG ulPrevCount = pstPlmnInfo->ulAvailableNetworkNoOfEntries;
 
-    CellularMgr_GetAvailableNetworksInformation( &pstPlmnInfo->pstAvailableNetworks, &pstPlmnInfo->ulAvailableNetworkNoOfEntries );
+    if( RETURN_OK != CellularMgr_GetAvailableNetworksInformation( &pstPlmnInfo->pstAvailableNetworks, &pstPlmnInfo->ulAvailableNetworkNoOfEntries ) )
+    {
+        return RBUS_ERROR_BUS_ERROR;
+    }
 
     /**
      *  RBUS Limitation Hack:

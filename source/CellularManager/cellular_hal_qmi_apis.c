@@ -1163,6 +1163,7 @@ int cellular_hal_qmi_get_network_signal_information(CellularSignalInfoStruct *si
     else
     {
         CELLULAR_HAL_DBG_PRINT("%s - QMI Device is not ready  so signal info can't be populated\n", __FUNCTION__);
+	return RETURN_ERROR;
     }
 }
 
@@ -3632,7 +3633,7 @@ int cellular_hal_qmi_get_uicc_slot_info(unsigned int slot_id, CellularUICCSlotIn
                     {
                       if( '\0' != pstSlot->iccid[0] )
                       {
-                        memcpy(pstSlotInfo->iccid, pstSlot->iccid, strlen(pstSlot->iccid) + 1 );
+			snprintf(pstSlotInfo->iccid, sizeof(pstSlotInfo->iccid), "%s", pstSlot->iccid);
                       }
                       
                       if( '\0' != pstSlot->msisdn[0] )
@@ -3893,7 +3894,7 @@ static void cellular_hal_qmi_monitor_get_serving_system (QmiClientNas *nasClient
 		
         if( description != NULL && description[0] != '\0')
         {
-            strncpy(nasCtx->operator_name, description, sizeof(nasCtx->operator_name));
+	    snprintf(nasCtx->operator_name, sizeof(nasCtx->operator_name), "%s", description);
             CELLULAR_HAL_DBG_PRINT("%s Operator/Mno Name retrieved: '%s'\n",__FUNCTION__,nasCtx->operator_name);
         }
         else
@@ -5166,13 +5167,13 @@ static void cellular_hal_qmi_client_wds_get_lte_attach_pdn_list (QmiClientWds *w
     output = qmi_client_wds_get_lte_attach_pdn_list_finish (wdsClient, result, &error);
     if (!output) {
         CELLULAR_HAL_DBG_PRINT ("%s Get lte pdn attach operation failed: %s\n", __FUNCTION__,error->message);
-        g_error_free (error);
+	g_clear_error (&error);
         goto NEXT;
     }
 
     if (!qmi_message_wds_get_lte_attach_pdn_list_output_get_result (output, &error)) {
         CELLULAR_HAL_DBG_PRINT ("%s Unable to get the list of LTE attach PDN: %s\n", __FUNCTION__,error->message);
-        g_error_free (error);
+	g_clear_error (&error);
         goto NEXT;
     }
 
@@ -5257,13 +5258,13 @@ static void cellular_hal_qmi_client_wds_get_lte_attach_pdn_list (QmiClientWds *w
         input = qmi_message_wds_set_lte_attach_pdn_list_input_new ();
         if (!qmi_message_wds_set_lte_attach_pdn_list_input_set_list (input, current_pdn_list, &error)) {
             CELLULAR_HAL_DBG_PRINT("%s Unabler to set attach PDN list: '%s'\n",__FUNCTION__,error->message);
-            g_error_free (error);
+	    g_clear_error (&error);
             goto NEXT;
         }
 
         if (!qmi_message_wds_set_lte_attach_pdn_list_input_set_action (input, QMI_WDS_ATTACH_PDN_LIST_ACTION_DETACH_OR_PDN_DISCONNECT, &error)) {
             CELLULAR_HAL_DBG_PRINT("%s Unable to set attach PDN list action: '%s'\n",__FUNCTION__,error->message);
-            g_error_free (error);
+	    g_clear_error (&error);
             goto NEXT;
         }
 

@@ -335,7 +335,7 @@ int cellular_hal_get_signal_info(CellularSignalInfoStruct *signal_info)
 
 #ifdef QMI_SUPPORT
     //Get Signal Info
-    cellular_hal_qmi_get_network_signal_information( signal_info );
+    return cellular_hal_qmi_get_network_signal_information( signal_info );
 #endif
 
     return RETURN_OK;
