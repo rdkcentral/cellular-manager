@@ -1458,23 +1458,31 @@ int CellularMgr_GetAvailableNetworksInformation( PCELLULAR_PLMN_AVAILABLENETWORK
 
             pstTmpInfo = (CELLULAR_PLMN_AVAILABLENETWORK_INFO*) malloc( sizeof(CELLULAR_PLMN_AVAILABLENETWORK_INFO) * total_network_count );
 
-            for( i = 0; i < total_network_count; i++ )
+	    if( NULL != pstTmpInfo )
             {
-                snprintf( pstTmpInfo[i].MCC, sizeof(pstTmpInfo[i].MCC), "%d", network_info[i].MCC );
-                snprintf( pstTmpInfo[i].MNC, sizeof(pstTmpInfo[i].MNC), "%d", network_info[i].MNC );
-                snprintf( pstTmpInfo[i].Name, sizeof(pstTmpInfo[i].Name), "%s", network_info[i].network_name );
-                pstTmpInfo[i].Allowed = network_info[i].network_allowed_flag;
-            }
+                for( i = 0; i < total_network_count; i++ )
+                {
+                    snprintf( pstTmpInfo[i].MCC, sizeof(pstTmpInfo[i].MCC), "%d", network_info[i].MCC );
+                    snprintf( pstTmpInfo[i].MNC, sizeof(pstTmpInfo[i].MNC), "%d", network_info[i].MNC );
+                    snprintf( pstTmpInfo[i].Name, sizeof(pstTmpInfo[i].Name), "%s", network_info[i].network_name );
+                    pstTmpInfo[i].Allowed = network_info[i].network_allowed_flag;
+                }
 
-            *puiTotalCount = total_network_count;
-            *ppAvailableNetworkInfo = pstTmpInfo;
-            
-            if( NULL != network_info )
-            { 
-                free(network_info);
-                network_info = NULL; 
+		*puiTotalCount = total_network_count;
+                *ppAvailableNetworkInfo = pstTmpInfo;
+            }
+            else
+            {
+                CcspTraceError(("%s - Failed to allocate memory\n", __FUNCTION__));
             }
         }
+    }
+
+    // HAL may allocate network_info even when it returns zero entries or an error
+    if( NULL != network_info )
+    {
+        free(network_info);
+        network_info = NULL;
     }
 
     return RETURN_OK;

@@ -1550,6 +1550,8 @@ Identification_GetParamStringValue
         AnscCopyString(pValue, pstInterfaceInfo->Iccid);
         return 0;
     }
+
+    return -1;
 }
 
 /**********************************************************************  
