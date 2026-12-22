@@ -3665,6 +3665,7 @@ int cellular_hal_qmi_get_uicc_slot_info(unsigned int slot_id, CellularUICCSlotIn
             return RETURN_ERROR;
         }
 
+	// Coverity CID 49241 (MISSING_RETURN): with zero UICC slots the function fell off the end without a return value.
 	CELLULAR_HAL_DBG_PRINT("%s - No UICC slots available, so cannot query UICC slot info\n", __FUNCTION__);
         return RETURN_ERROR;
     }
@@ -5117,6 +5118,8 @@ static void  cellular_hal_qmi_client_wds_set_lte_attach_pdn_list (QmiClientWds *
     wdsCtx            = &(gpstQMIContext->wdsCtx);
     pstInputProfile   = &(pProfileCrCtx->stProfileInput);
 
+    /* CID 53408 (USE_AFTER_FREE): 'error' is g_autoptr(GError) and is freed automatically on scope exit,
+     * so explicit g_error_free() calls were removed to avoid a double free. */
     output = qmi_client_wds_set_lte_attach_pdn_list_finish (wdsClient, result, &error);
     if (!output) {
         CELLULAR_HAL_DBG_PRINT("lte pdn attach operation failed: %s\n", error->message);
@@ -5300,6 +5303,7 @@ static void cellular_hal_qmi_client_wds_set_default_profile_number (QmiClientWds
     pstInputProfile     = &(pProfileCrCtx->stProfileInput);
 
     output = qmi_client_wds_set_default_profile_number_finish (wdsClient, result, &error);
+    // Coverity CID 53407: error is autoptr-managed; explicit frees cause a double free at scope exit.
     if (!output) 
     { 
         CELLULAR_HAL_DBG_PRINT ("%s Default profile num set operation failed: %s\n", __FUNCTION__, error->message);
@@ -5511,6 +5515,7 @@ static void  cellular_hal_qmi_client_wds_default_profile_num (QmiClientWds *wdsC
     if (!output) 
     {
         CELLULAR_HAL_DBG_PRINT ("%s Get default profile number operation failed: %s\n", __FUNCTION__,error->message);
+	// CID 53409: no g_error_free() here, g_autoptr(GError) frees 'error' on return (avoids double free)
         pProfileCrCtx->uiCurrentStep = pProfileCrCtx->uiLastStep;
         cellular_hal_qmi_profile_operation_step(task);
         return;
@@ -5521,6 +5526,7 @@ static void  cellular_hal_qmi_client_wds_default_profile_num (QmiClientWds *wdsC
         CELLULAR_HAL_DBG_PRINT ("%s Unable to get default profile number: %s\n",
                                     __FUNCTION__,
                                     error->message);
+	// CID 53409: no g_error_free() here, g_autoptr(GError) frees 'error' on return (avoids double free)
         pProfileCrCtx->uiCurrentStep = pProfileCrCtx->uiLastStep;
         cellular_hal_qmi_profile_operation_step(task);
         return;

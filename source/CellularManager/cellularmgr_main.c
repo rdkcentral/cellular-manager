@@ -273,7 +273,8 @@ int main(int argc, char* argv[])
         {
             if((idx + 1) < argc)
             {
-		snprintf(g_Subsystem, sizeof(g_Subsystem), "%s", argv[idx+1]);
+		/* CID 49265: Bound the copy to prevent overflowing g_Subsystem. */
+                snprintf(g_Subsystem, sizeof(g_Subsystem), "%s", argv[idx+1]);
             }
             else
             {

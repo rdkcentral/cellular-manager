@@ -201,6 +201,7 @@ int cellular_get_serving_info(int *registration_status, int *roaming_status,  in
         *attach_status = PROFILE_STATUS_ACTIVE;
     }
     pthread_mutex_unlock(&mutex);
+    /* CID 49243 (MISSING_RETURN): non-void function must return a value; return success explicitly */
     return RETURN_OK;
 }
 
